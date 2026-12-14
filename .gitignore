@@ -1,0 +1,31 @@
+# AIMA course reference repository
+/aima-python/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Python virtual environments
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# OSMnx cache
+cache/
+
+# Environment variables
+.env
+
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg

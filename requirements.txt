@@ -1,0 +1,6 @@
+osmnx==2.2.0
+networkx==3.7
+numpy==2.4.2
+pandas==3.1.2
+matplotlib==3.10.8
+pytest==9.2.0
