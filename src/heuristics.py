@@ -22,3 +22,19 @@ def straight_line_heuristic(problem, node):
     )
 
     return distance / problem.speed
+
+
+def conservative_heuristic(problem, node):
+    """
+    Conservative straight-line heuristic.
+    h(n) = 0.5 * distance / speed
+    """
+    return 0.5 * straight_line_heuristic(problem, node)
+
+
+def weighted_heuristic(problem, node):
+    """
+    Weighted straight-line heuristic.
+    h(n) = 1.5 * distance / speed
+    """
+    return 1.5 * straight_line_heuristic(problem, node)

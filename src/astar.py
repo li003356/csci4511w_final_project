@@ -14,6 +14,15 @@ def astar(graph, start, goal, left_penalty=0, heuristic="straight_line"):
     elif heuristic == "straight_line":
         def h(node):
             return straight_line_heuristic(problem, node)
+    
+    elif heuristic == "conservative":
+        def h(node):
+            return conservative_heuristic(problem, node)
+
+    elif heuristic == "weighted":
+        def h(node):
+            return weighted_heuristic(problem, node)
+
     else:
         raise ValueError(f"Unknown heuristic: {heuristic}")
 

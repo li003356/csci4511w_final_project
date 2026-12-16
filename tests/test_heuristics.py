@@ -2,7 +2,12 @@ import pytest
 
 from src.map_loader import load_map
 from src.routing_problem import RoadProblem
-from src.heuristics import zero_heuristic, straight_line_heuristic
+from src.heuristics import (
+    zero_heuristic,
+    straight_line_heuristic,
+    conservative_heuristic,
+    weighted_heuristic
+)
 from aima.search import Node
 
 
@@ -24,6 +29,20 @@ def test_heuristic_values(map_name, start, goal):
     # Straight-line heuristic
     assert straight_line_heuristic(problem, start_node) >= 0
     assert straight_line_heuristic(problem, goal_node) == 0
+
+
+    # Conservative heuristic
+    assert conservative_heuristic(problem, start_node) == pytest.approx(
+        0.5 * straight_line_heuristic(problem, start_node)
+    )
+    assert conservative_heuristic(problem, goal_node) == 0
+
+    # Weighted heuristic
+    assert weighted_heuristic(problem, start_node) == pytest.approx(
+        1.5 * straight_line_heuristic(problem, start_node)
+    )
+    assert weighted_heuristic(problem, goal_node) == 0
+
 
 
 @pytest.mark.parametrize("map_name", ["downtown", "campus"])
