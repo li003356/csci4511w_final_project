@@ -65,3 +65,46 @@ plt.savefig(
 )
 plt.show()
 
+
+
+comparison_path = Path(__file__).resolve().parent.parent / "results" / "comparison_results.csv"
+df_compare = pd.read_csv(comparison_path)
+
+avg_expanded = df_compare.groupby(
+    ["algorithm", "heuristic"]
+)["expanded"].mean()
+
+plt.figure()
+avg_expanded.plot(kind="bar")
+
+plt.ylabel("Average Expanded States")
+plt.xlabel("Algorithm and Heuristic")
+plt.title("Dijkstra vs A* Search Efficiency")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+
+plt.savefig(
+    Path(__file__).resolve().parent.parent / "results" / "figures" / "astar_expansions_chart.png",
+    dpi=300
+)
+plt.show()
+
+
+avg_runtime = df_compare.groupby(
+    ["algorithm", "heuristic"]
+)["runtime_s"].mean() * 1000
+
+plt.figure()
+avg_runtime.plot(kind="bar")
+
+plt.ylabel("Average Runtime (milliseconds)")
+plt.xlabel("Algorithm and Heuristic")
+plt.title("Dijkstra vs A* Runtime Comparison")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+
+plt.savefig(
+    Path(__file__).resolve().parent.parent / "results" / "figures" / "astar_runtime_chart.png",
+    dpi=300
+)
+plt.show()
