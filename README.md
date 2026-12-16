@@ -1,5 +1,8 @@
 # CSCI 4511W Final Project
 
+Project GitHub link:
+https://github.com/li003356/csci4511w_final_project
+
 ## Comparing A* and Dijkstra's Algorithms for Road Navigation with Turn Penalties
 
 **Authors:** Yingtao Li and Yonaf Erenna  
